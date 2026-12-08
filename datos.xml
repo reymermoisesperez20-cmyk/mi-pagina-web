@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE productos SYSTEM "catalogo.dtd">
+<?xml-stylesheet type="text/xsl" href="catalogo.xsl"?>
+<productos>
+
+    <producto>
+        <id>1</id>
+        <nombre>Laptop HP</nombre>
+        <categoria>Computadoras</categoria>
+        <precio>35000</precio>
+        <cantidad>10</cantidad>
+    </producto>
+
+    <producto>
+        <id>2</id>
+        <nombre>iPhone 15</nombre>
+        <categoria>Celulares</categoria>
+        <precio>45000</precio>
+        <cantidad>8</cantidad>
+    </producto>
+
+    <producto>
+        <id>3</id>
+        <nombre>Samsung Galaxy</nombre>
+        <categoria>Celulares</categoria>
+        <precio>28000</precio>
+        <cantidad>12</cantidad>
+    </producto>
+
+    <producto>
+        <id>4</id>
+        <nombre>Audifonos Bluetooth</nombre>
+        <categoria>Accesorios</categoria>
+        <precio>1500</precio>
+        <cantidad>20</cantidad>
+    </producto>
+
+    <producto>
+        <id>5</id>
+        <nombre>Teclado Gamer</nombre>
+        <categoria>Accesorios</categoria>
+        <precio>2500</precio>
+        <cantidad>15</cantidad>
+    </producto>
+
+    <producto>
+        <id>6</id>
+        <nombre>Mouse Inalambrico</nombre>
+        <categoria>Accesorios</categoria>
+        <precio>1200</precio>
+        <cantidad>25</cantidad>
+    </producto>
+
+</productos>

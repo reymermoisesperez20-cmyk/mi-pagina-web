@@ -1,0 +1,149 @@
+
+:root {
+    --principal: #123456;
+    --secundario: #007bff;
+    --fondo: #f4f6f9;
+    --blanco: #ffffff;
+    --texto: #222222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+header {
+    background: var(--principal);
+    color: var(--blanco);
+    text-align: center;
+    padding: 30px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #222;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #00bfff;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.principal {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.boton, button {
+    display: inline-block;
+    background: var(--secundario);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.boton:hover, button:hover {
+    transform: scale(1.05);
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+footer {
+    background: var(--principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    main {
+        width: 95%;
+    }
+}
+
+/* Tabletas */
+@media (min-width: 601px) and (max-width: 900px) {
+    main {
+        width: 90%;
+    }
+}
+
+/* Escritorio */
+@media (min-width: 901px) {
+    main {
+        width: 85%;
+    }
+}
+.disponible {
+    display: inline-block;
+    background: #d9f7e5;
+    color: #168044;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+/* TABLETAS */
+@media (max-width: 900px) {
+    .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+}

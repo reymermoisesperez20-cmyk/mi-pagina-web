@@ -1,0 +1,10 @@
+
+<!ELEMENT productos (producto+)>
+
+<!ELEMENT producto (id, nombre, categoria, precio, cantidad)>
+
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT categoria (#PCDATA)>
+<!ELEMENT precio (#PCDATA)>
+<!ELEMENT cantidad (#PCDATA)>

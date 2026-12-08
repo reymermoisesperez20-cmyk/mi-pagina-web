@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - TechStore</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechStore</h1>
+        <p>Tu tienda de tecnología</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="about.html">Nosotros</a>
+        <a href="catalog.html">Catálogo</a>
+        <a href="contact.html">Contacto</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Nuestros productos</h2>
+            <p>Descubre nuestros productos tecnológicos.</p>
+
+            <div id="catalogo">
+                Cargando productos...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 TechStore</p>
+    </footer>
+
+    <script>
+// Copia de respaldo para cuando la página se abre con file:// (el navegador bloquea fetch).
+const XML_RESPALDO = `<?xml version="1.0" encoding="UTF-8"?>
+<productos>
+  <producto><id>1</id><nombre>Laptop HP</nombre><categoria>Computadoras</categoria><precio>35000</precio><cantidad>10</cantidad></producto>
+  <producto><id>2</id><nombre>iPhone 15</nombre><categoria>Celulares</categoria><precio>45000</precio><cantidad>8</cantidad></producto>
+  <producto><id>3</id><nombre>Samsung Galaxy</nombre><categoria>Celulares</categoria><precio>28000</precio><cantidad>12</cantidad></producto>
+  <producto><id>4</id><nombre>Audifonos Bluetooth</nombre><categoria>Accesorios</categoria><precio>1500</precio><cantidad>20</cantidad></producto>
+  <producto><id>5</id><nombre>Teclado Gamer</nombre><categoria>Accesorios</categoria><precio>2500</precio><cantidad>15</cantidad></producto>
+  <producto><id>6</id><nombre>Mouse Inalambrico</nombre><categoria>Accesorios</categoria><precio>1200</precio><cantidad>25</cantidad></producto>
+</productos>`;
+
+const ICONOS = { "1": "💻", "2": "📱", "3": "📲", "4": "🎧", "5": "⌨️" };
+const ICONO_DEFECTO = "🖱️";
+
+async function leerXML() {
+    // 1) Intento normal (funciona con servidor). 2) Respaldo embebido (funciona con file://).
+    try {
+        const r = await fetch("datos.xml", { cache: "no-cache" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return await r.text();
+    } catch (e) {
+        console.warn("No se pudo leer datos.xml, usando copia de respaldo:", e);
+        return XML_RESPALDO;
+    }
+}
+
+function parsearProductos(texto) {
+    const doc = new DOMParser().parseFromString(texto, "application/xml");
+    if (doc.querySelector("parsererror")) throw new Error("datos.xml no es un XML válido");
+    const dato = (nodo, tag) => nodo.getElementsByTagName(tag)[0]?.textContent.trim() ?? "";
+    return Array.from(doc.getElementsByTagName("producto")).map(p => ({
+        id: dato(p, "id"),
+        nombre: dato(p, "nombre"),
+        categoria: dato(p, "categoria"),
+        precio: dato(p, "precio"),
+        cantidad: dato(p, "cantidad"),
+    }));
+}
+
+function el(tag, clase, texto) {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto !== undefined) n.textContent = texto;
+    return n;
+}
+
+function crearTarjeta(p) {
+    const a = el("article", "producto");
+    a.append(
+        el("div", "producto-icono", ICONOS[p.id] ?? ICONO_DEFECTO),
+        el("h3", "", p.nombre),
+        el("p", "categoria", p.categoria),
+        el("p", "precio", "RD$ " + p.precio),
+        el("p", "", "Unidades disponibles: " + p.cantidad),
+        el("span", Number(p.cantidad) > 0 ? "disponible" : "agotado",
+           Number(p.cantidad) > 0 ? "Disponible" : "Agotado")
+    );
+    return a;
+}
+
+async function cargarCatalogo() {
+    const contenedor = document.getElementById("catalogo");
+    let productos;
+    try {
+        productos = parsearProductos(await leerXML());
+    } catch (e) {
+        // Último recurso: el respaldo embebido, que siempre es válido.
+        console.error(e);
+        productos = parsearProductos(XML_RESPALDO);
+    }
+    const lista = el("div", "catalogo");
+    productos.forEach(p => lista.append(crearTarjeta(p)));
+    contenedor.replaceChildren(productos.length ? lista : el("p", "", "No hay productos disponibles."));
+}
+
+cargarCatalogo().catch(e => {
+    console.error(e);
+    document.getElementById("catalogo").textContent =
+        "No se pudo mostrar el catálogo. Recarga la página.";
+});
+    </script>
+
+</body>
+</html>
